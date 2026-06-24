@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>«BILIM BALA» ИНКЛЮЗИВТІ БІЛІМ БЕРУ ПЛАТФОРМАСЫН ӘЗІРЛЕУ ЖӘНЕ ОНЫ БАСТАУЫШ СЫНЫПТА ҚОЛДАНУ ТИІМДІЛІГІ</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      min-height:100vh;
+      background:linear-gradient(135deg,#6a5acd,#8a4fff,#4fc3f7);
+      padding:20px;
+      color:#222
+    }
+    .app{
+      max-width:1100px;
+      margin:0 auto;
+      background:rgba(255,255,255,.96);
+      border-radius:28px;
+      box-shadow:0 20px 60px rgba(0,0,0,.22);
+      overflow:hidden
+    }
+    .header{
+      padding:28px 24px;
+      text-align:center;
+      background:linear-gradient(90deg,#fff6,#fff0)
+    }
+    h1{
+      font-size:clamp(26px,4vw,42px);
+      color:#5d6df5;
+      margin-bottom:8px
+    }
+    .sub{color:#5b5b5b;font-size:16px}
+    .page{padding:24px;display:none}
+    .page.active{display:block}
+    .card{
+      background:#fff;
+      border-radius:24px;
+      padding:22px;
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+      border:2px solid #eef2ff
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:18px
+    }
+    .input{
+      width:100%;
+      padding:16px 18px;
+      border:3px solid #6a7de8;
+      border-radius:16px;
+      font-size:20px;
+      outline:none
+    }
+    .input:focus{
+      border-color:#7a4ef5;
+      box-shadow:0 0 0 4px rgba(122,78,245,.14)
+    }
+    .btn{
+      border:0;
+      border-radius:16px;
+      padding:14px 18px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s;
+      box-shadow:0 8px 18px rgba(0,0,0,.12)
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:linear-gradient(135deg,#6a7de8,#7a4ef5);color:#fff}
+    .btn.green{background:linear-gradient(135deg,#33c481,#12b886);color:#fff}
+    .btn.red{background:linear-gradient(135deg,#ff6b6b,#ea5455);color:#fff}
+    .btn.blue{background:linear-gradient(135deg,#4fc3f7,#2196f3);color:#fff}
+    .section{
+      border-radius:24px;
+      padding:24px;
+      color:#fff;
+      cursor:pointer;
+      min-height:180px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      transition:.25s;
+      box-shadow:0 12px 28px rgba(0,0,0,.14)
+    }
+    .section:hover{transform:translateY(-6px) scale(1.02)}
+    .math{background:linear-gradient(135deg,#4fc3f7,#1e88e5)}
+    .kazakh{background:linear-gradient(135deg,#ff8a65,#ff6f91)}
+    .icon{font-size:56px;margin-bottom:10px}
+    .title2{font-size:28px;font-weight:800;margin-bottom:8px}
+    .desc{font-size:16px;opacity:.95;line-height:1.4}
+    .topbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px
+    }
+    .score{
+      padding:12px 16px;
+      border-radius:16px;
+      background:linear-gradient(135deg,#fff6a5,#ffd36e);
+      font-weight:800
+    }
+    .taskbox{
+      background:#f8fbff;
+      border:2px solid #dbe7ff;
+      border-radius:22px;
+      padding:20px;
+      margin-top:18px
+    }
+    .taskhead{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:14px
+    }
+    .badge{
+      background:#6a7de8;
+      color:#fff;
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:700
+    }
+    .q{
+      font-size:22px;
+      line-height:1.5;
+      text-align:center;
+      margin:8px 0 18px
+    }
+    .options{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+      gap:12px;
+      margin-top:14px
+    }
+    .opt{
+      background:#fff;
+      border:3px solid #6a7de8;
+      border-radius:16px;
+      padding:14px;
+      font-size:20px;
+      cursor:pointer;
+      transition:.18s;
+      font-weight:700
+    }
+    .opt:hover{
+      background:#6a7de8;
+      color:#fff;
+      transform:scale(1.03)
+    }
+    .opt.correct{background:#12b886;color:#fff;border-color:#12b886}
+    .opt.wrong{background:#ea5455;color:#fff;border-color:#ea5455}
+    .wordinput{
+      width:100%;
+      padding:15px 16px;
+      border:3px solid #7a4ef5;
+      border-radius:16px;
+      font-size:20px;
+      text-align:center;
+      outline:none
+    }
+    .wordinput:focus{
+      box-shadow:0 0 0 4px rgba(122,78,245,.14)
+    }
+    .helper{
+      display:none;
+      margin-top:16px;
+      padding:16px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#e0f7fa,#fce4ec);
+      border:2px solid #7a4ef5
+    }
+    .helper.show{display:block}
+    .helper strong{
+      display:block;
+      text-align:center;
+      font-size:22px;
+      margin-bottom:8px
+    }
+    .helper p{
+      font-size:17px;
+      line-height:1.6;
+      text-align:center
+    }
+    .navrow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:16px
+    }
+    .hidden{display:none}
+    .small{font-size:14px;color:#667}
+    .mini{margin-top:10px;font-size:15px;color:#444;line-height:1.5}
+    .done{
+      background:linear-gradient(135deg,#e8fff3,#d7ffe9);
+      border:2px solid #14b86e
+    }
+    .svgbox{
+      width:min(320px,100%);
+      margin:0 auto 8px;
+      display:block
+    }
+    @media (max-width:700px){
+      .page{padding:16px}
+      .q{font-size:19px}
+      .title2{font-size:24px}
+      .input{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>🎓 «BILIM BALA» ИНКЛЮЗИВТІ БІЛІМ БЕРУ ПЛАТФОРМАСЫН ӘЗІРЛЕУ ЖӘНЕ ОНЫ БАСТАУЫШ СЫНЫПТА ҚОЛДАНУ ТИІМДІЛІГІ</h1>
+      <div class="sub">Математика және Қазақ тілі — ойын түріндегі 10 тапсырма</div>
+    </div>
+
+    <div id="homePage" class="page active">
+      <div class="card">
+        <div class="grid">
+          <div>
+            <div class="small">Оқушының аты-жөні</div>
+            <input id="studentName" class="input" type="text" placeholder="Мысалы: Жақсылық Әли" />
+            <div class="navrow">
+              <button class="btn primary" onclick="startPlatform()">Платформаға кіру</button>
+            </div>
+            <div class="mini">Атыңызды жазғаннан кейін бөлімдерді ашасыз. Әр тапсырма дұрыс орындалса 1 балл беріледі.</div>
+          </div>
+          <div class="card done">
+            <div class="title2" style="color:#167c4f">Қалай жұмыс істейді?</div>
+            <div class="mini">1) Атыңызды жазыңыз. 2) Математика немесе Қазақ тілі бөлімін таңдаңыз. 3) Құлып тапсырмасын орындаңыз. 4) 10 ойын тапсырмасын кезекпен ашыңыз.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="menuPage" class="page">
+      <div class="card">
+        <div class="topbar">
+          <div><strong id="welcomeText">Қош келдіңіз!</strong><div class="small">Тапсырманы орындаған сайын келесі тапсырма ашылады.</div></div>
+          <div class="score">Жалпы балл: <span id="totalScore">0</span> / 20</div>
+        </div>
+        <div class="grid">
+          <div class="section math" onclick="openMathLock()">
+            <div class="icon">🧮</div>
+            <div class="title2">Математика</div>
+            <div class="desc">Сурет арқылы есеп шығарып кіру</div>
+          </div>
+          <div class="section kazakh" onclick="openKazakhLock()">
+            <div class="icon">📚</div>
+            <div class="title2">Қазақ тілі</div>
+            <div class="desc">Әріптерден сөз құрау арқылы кіру</div>
+          </div>
+        </div>
+        <div class="navrow">
+          <button class="btn red" onclick="goHome()">← Басты бетке қайту</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mathPage" class="page">
+      <div class="card">
+        <div class="topbar">
+          <div><strong>🧮 Математика бөлімі</strong><div class="small">10 ойын тапсырма</div></div>
+          <div class="score">Баллы: <span id="mathScore">0</span> / 10</div>
+        </div>
+
+        <div id="mathLockBox" class="taskbox">
+          <div class="badge">Кіру тапсырмасы</div>
+          <div class="q">Суреттегі заттарды санаңыз. 2 + 2 = ?</div>
+
+          <div class="svgbox">
+            <svg viewBox="0 0 320 170" width="100%" height="170" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="304" height="154" rx="20" fill="#e8f4ff" stroke="#c8ddff" stroke-width="2"/>
+              <circle cx="72" cy="70" r="20" fill="#ff6b6b"/>
+              <circle cx="132" cy="70" r="20" fill="#ff6b6b"/>
+              <circle cx="192" cy="70" r="20" fill="#ff6b6b"/>
+              <circle cx="252" cy="70" r="20" fill="#ff6b6b"/>
+              <rect x="62" y="92" width="20" height="10" rx="5" fill="#4caf50"/>
+              <rect x="122" y="92" width="20" height="10" rx="5" fill="#4caf50"/>
+              <rect x="182" y="92" width="20" height="10" rx="5" fill="#4caf50"/>
+              <rect x="242" y="92" width="20" height="10" rx="5" fill="#4caf50"/>
+              <text x="160" y="138" text-anchor="middle" font-size="24" font-weight="700" fill="#1e88e5">4 алма</text>
+            </svg>
+          </div>
+
+          <div class="options">
+            <button class="opt" onclick="checkMathLock(3,this)">3</button>
+            <button class="opt" onclick="checkMathLock(4,this)">4</button>
+            <button class="opt" onclick="checkMathLock(5,this)">5</button>
+            <button class="opt" onclick="checkMathLock(6,this)">6</button>
+          </div>
+          <div id="mathLockHelper" class="helper"><strong>🤖 AI көмекші</strong><p>Есепті жеңілдетіп ойлайық: 2 мен 2-ні қосамыз. Жауабы 4.</p></div>
+          <div class="navrow"><button class="btn blue" onclick="showHelp('mathLockHelper')">🤖 Көмекші</button></div>
+        </div>
+
+        <div id="mathTaskBox" class="taskbox hidden">
+          <div class="taskhead">
+            <div class="badge" id="mathTaskNo">Тапсырма 1</div>
+           <div class="small">Дұрыс жауап: <span id="mathHint"></span></div>
+          </div>
+          <div id="mathQuestion" class="q"></div>
+          <div id="mathContent"></div>
+          <div id="mathHelper" class="helper"><strong>🤖 AI көмекші</strong><p id="mathHelpText"></p></div>
+          <div class="navrow">
+            <button class="btn blue" onclick="showHelp('mathHelper')">🤖 Көмекші</button>
+            <button class="btn red" onclick="backToMenu()">← Бөлімдер</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="kazakhPage" class="page">
+      <div class="card">
+        <div class="topbar">
+          <div><strong>📚 Қазақ тілі бөлімі</strong><div class="small">10 ойын тапсырма</div></div>
+          <div class="score">Баллы: <span id="kazakhScore">0</span> / 10</div>
+        </div>
+
+        <div id="kazakhLockBox" class="taskbox">
+          <div class="badge">Кіру тапсырмасы</div>
+          <div class="q">Берілген әріптерден сөз құраңыз: <br><span style="font-size:34px;color:#6a7de8;font-weight:800;letter-spacing:6px">А Р Т</span></div>
+          <input id="kazakhLockInput" class="wordinput" type="text" placeholder="Сөзді жазыңыз" />
+          <div class="navrow">
+            <button class="btn primary" onclick="checkKazakhLock()">Жауап беру</button>
+            <button class="btn blue" onclick="showHelp('kazakhLockHelper')">🤖 Көмекші</button>
+          </div>
+          <div id="kazakhLockHelper" class="helper"><strong>🤖 AI көмекші</strong><p>Берілген әріптер: А, Р, Т. Осы әріптерден «арт» сөзі шығады.</p></div>
+        </div>
+
+        <div id="kazakhTaskBox" class="taskbox hidden">
+          <div class="taskhead">
+            <div class="badge" id="kazakhTaskNo">Тапсырма 1</div>
+            <div class="small">Келесі тапсырма дұрыс жауаптан кейін ашылады</div>
+          </div>
+          <div id="kazakhQuestion" class="q"></div>
+          <div id="kazakhContent"></div>
+          <div id="kazakhHelper" class="helper"><strong>🤖 AI көмекші</strong><p id="kazakhHelpText"></p></div>
+          <div class="navrow">
+            <button class="btn blue" onclick="showHelp('kazakhHelper')">🤖 Көмекші</button>
+            <button class="btn red" onclick="backToMenu()">← Бөлімдер</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let studentName = '';
+    let totalScore = 0;
+    let mathScore = 0;
+    let kazakhScore = 0;
+    let mathIndex = 0;
+    let kazakhIndex = 0;
+
+    const mathTasks = [
+      {
+        type:'mcq',
+        q:'1) Санау: Қайсысы тақ сан?',
+        options:['2','3','4','8'],
+	answer:'3',
+        help:'Тақ сандар 2-ге бөлінбейді.'
+      },
+      {
+        type:'mcq',
+        q:'2) Жұбын тап: 1 санына қай сурет сәйкес?',
+        options:['🍎🍎','🍎','🍎🍎🍎','🍎🍎🍎🍎'],
+        answer:'🍎',
+        help:'1 дегеніміз — бір ғана зат.'
+      },
+      {
+        type:'mcq',
+        q:'3) 3 + 1 = ?',
+        options:['2','3','4','5'],
+        answer:'4',
+        help:'3-ке 1 қоссақ 4 болады.'
+      },
+      {
+        type:'mcq',
+        q:'4) 5 - 2 = ?',
+        options:['1','2','3','4'],
+        answer:'3',
+        help:'5-тен 2-ні азайт.'
+      },
+      {
+        type:'mcq',
+        q:'5) Сандардың қайсысы үлкен?',
+        options:['2','7','1','0'],
+        answer:'7',
+        help:'7 саны 2,1,0 сандарынан үлкен.'
+      },
+      {
+        type:'input',
+        q:'6) Бос орынды толтыр: 4, 5, __, 7',
+        answer:'6',
+        help:'Сандар ретімен бір-бірден өсіп тұр.'
+      },
+      {
+        type:'mcq',
+        q:'7) Қай фигура дөңгелек?',
+        options:['■','▲','●','◆'],
+        answer:'●',
+        help:'Дөңгелек — шеңбер сияқты.'
+      },
+      {
+        type:'mcq',
+        q:'8) 2 + 2 = ?',
+        options:['1','2','3','4'],
+        answer:'4',
+        help:'2 мен 2 бірге 4 болады.'
+      },
+      {
+        type:'mcq',
+        q:'9) Қайсысы жұп сан?',
+        options:['3','5','6','7'],
+        answer:'6',
+        help:'Жұп сандар 2-ге бөлінеді.'
+      },
+      {
+        type:'mcq',
+        q:'10) Соңғысы: 1 + 3 = ?',
+        options:['2','3','4','5'],
+        answer:'4',
+        help:'1-ге 3 қосқанда 4 шығады.'
+      }
+    ];
+
+    const kazakhTasks = [
+      {
+        type:'mcq',
+        q:'1) Сөз құрастыр: «м т а»',
+        options:['ат','там','мат','ма'],
+        answer:'мат',
+        help:'Әріптерді дұрыс ретке қой.'
+      },
+      {
+        type:'mcq',
+        q:'2) Жұбын тап: «алма» сөзіне қай сурет сай?',
+        options:['🍎','🚗','🏠','🐱'],
+        answer:'🍎',
+        help:'Алма — жеміс, суреті алмаға ұқсайды.'
+      },
+      {
+        type:'input',
+        q:'3) Берілген сөзді жаз: «ана»',
+        answer:'ана',
+        help:'Сөзді әріптерді бұзбай көшіріп жаз.'
+      },
+      {
+        type:'mcq',
+        q:'4) Қайсысы сөз?',
+        options:['а','м','мама','т'],
+        answer:'мама',
+        help:'Сөз бірнеше әріптен тұрады.'
+      },
+      {
+        type:'input',
+        q:'5) Сөздерден сөйлем құр: «оқимын / Мен / кітап»',
+        answer:'Мен кітап оқимын',
+        help:'Сөйлем бас әріптен басталып, мағына беруі керек.'
+      },
+      {
+        type:'input',
+        q:'6) Көшіріп жаз: «дос»',
+        answer:'дос',
+        help:'Үш әріпті дәл жаз.'
+      },
+      {
+        type:'mcq',
+        q:'7) Қай әріп дауысты?',
+        options:['м','т','а','р'],
+        answer:'а',
+        help:'Дауысты әріптер созылып оқылады.'
+      },
+      {
+        type:'mcq',
+        q:'8) «Үй» сөзінің суреті қайсы?',
+        options:['🏠','⚽','🚲','🌳'],
+        answer:'🏠',
+        help:'Үй дегеніміз — баспана.'
+      },
+      {
+        type:'input',
+        q:'9) Берілген сөзді жаз: «бала»',
+        answer:'бала',
+        help:'Қате жазбай, кіші әріппен жазуға болады.'
+      },
+      {
+        type:'input',
+        q:'10) Сөздерден сөйлем құр: «саламын / сурет / Мен»',
+        answer:'Мен сурет саламын',
+        help:'Сөздерді орнына қойып сөйлем жаса.'
+      }
+    ];
+
+    function showPage(id){
+      ['homePage','menuPage','mathPage','kazakhPage'].forEach(p=>document.getElementById(p).classList.remove('active'));
+      document.getElementById(id).classList.add('active')
+    }
+
+    function startPlatform(){
+      const v=document.getElementById('studentName').value.trim();
+      if(!v){
+        alert('Өтінемін, аты-жөніңізді жазыңыз!');
+        document.getElementById('studentName').focus();
+        return
+      }
+      studentName=v;
+      document.getElementById('welcomeText').textContent=`Қош келдіңіз, ${studentName}!`;
+      showPage('menuPage')
+    }
+
+    function goHome(){showPage('homePage')}
+    function backToMenu(){showPage('menuPage')}
+
+    function openMathLock(){
+      showPage('mathPage');
+      document.getElementById('mathLockBox').classList.remove('hidden');
+      document.getElementById('mathTaskBox').classList.add('hidden')
+    }
+
+    function openKazakhLock(){
+      showPage('kazakhPage');
+      document.getElementById('kazakhLockBox').classList.remove('hidden');
+      document.getElementById('kazakhTaskBox').classList.add('hidden')
+    }
+
+    function showHelp(id){document.getElementById(id).classList.add('show')}
+
+    function updateScores(){
+      document.getElementById('totalScore').textContent=totalScore;
+      document.getElementById('mathScore').textContent=mathScore;
+      document.getElementById('kazakhScore').textContent=kazakhScore
+    }
+
+    function normalize(s){
+      return String(s).trim().toLowerCase().replace(/\s+/g,' ')
+    }
+
+    function renderMathTask(){
+      if(mathIndex>=mathTasks.length){
+        document.getElementById('mathQuestion').innerHTML=`🎉 Барлық математика тапсырмалары аяқталды!`;
+        document.getElementById('mathContent').innerHTML=`<div class='mini'>Сіз барлық 10 тапсырманы орындадыңыз.</div>`;
+        document.getElementById('mathTaskNo').textContent='Аяқталды';
+        return
+      }
+
+      const t=mathTasks[mathIndex];
+      document.getElementById('mathTaskNo').textContent=`Тапсырма ${mathIndex+1}`;
+      document.getElementById('mathQuestion').textContent=t.q;
+      document.getElementById('mathHint').textContent=t.answer;
+      document.getElementById('mathHelpText').textContent=t.help;
+      document.getElementById('mathHelper').classList.remove('show');
+
+      let html='';
+      if(t.type==='input'){
+        html=`<input id='mathInput' class='wordinput' placeholder='Жауабыңызды жазыңыз'>`;
+      }else{
+        html=`<div class='options'>${t.options.map(o=>`<button class='opt' onclick="answerMath('${String(o).replace(/'/g,"\\'")}', this)">${o}</button>`).join('')}</div>`;
+      }
+
+      document.getElementById('mathContent').innerHTML=html;
+
+      if(t.type==='input'){
+        const btn=document.createElement('button');
+        btn.className='btn green';
+        btn.style.marginTop='14px';
+        btn.textContent='Жауап беру';
+        btn.onclick=()=>{
+          const v=document.getElementById('mathInput').value.trim();
+          if(normalize(v)===normalize(t.answer)){nextMath()}else{document.getElementById('mathHelper').classList.add('show')}
+        };
+        document.getElementById('mathContent').appendChild(btn);
+      }
+    }
+
+    function renderKazakhTask(){
+      if(kazakhIndex>=kazakhTasks.length){
+        document.getElementById('kazakhQuestion').innerHTML=`🎉 Барлық қазақ тілі тапсырмалары аяқталды!`;
+        document.getElementById('kazakhContent').innerHTML=`<div class='mini'>Сіз барлық 10 тапсырманы орындадыңыз.</div>`;
+        document.getElementById('kazakhTaskNo').textContent='Аяқталды';
+        return
+      }
+
+      const t=kazakhTasks[kazakhIndex];
+      document.getElementById('kazakhTaskNo').textContent=`Тапсырма ${kazakhIndex+1}`;
+      document.getElementById('kazakhQuestion').textContent=t.q;
+      document.getElementById('kazakhHelpText').textContent=t.help;
+      document.getElementById('kazakhHelper').classList.remove('show');
+
+      let html='';
+      if(t.type==='input'){
+        html=`<input id='kazakhInput' class='wordinput' placeholder='Жауабыңызды жазыңыз'>`;
+      }else{
+        html=`<div class='options'>${t.options.map(o=>`<button class='opt' onclick="answerKazakh('${String(o).replace(/'/g,"\\'")}', this)">${o}</button>`).join('')}</div>`;
+      }
+
+      document.getElementById('kazakhContent').innerHTML=html;
+
+      if(t.type==='input'){
+        const btn=document.createElement('button');
+        btn.className='btn green';
+        btn.style.marginTop='14px';
+        btn.textContent='Жауап беру';
+        btn.onclick=()=>{
+          const v=document.getElementById('kazakhInput').value.trim();
+          if(normalize(v)===normalize(t.answer)){nextKazakh()}else{document.getElementById('kazakhHelper').classList.add('show')}
+        };
+        document.getElementById('kazakhContent').appendChild(btn);
+      }
+    }
+
+    function checkMathLock(val,el){
+      document.querySelectorAll('#mathLockBox .opt').forEach(b=>b.disabled=true);
+      if(Number(val)===4){
+        el.classList.add('correct');
+        setTimeout(()=>{
+          document.getElementById('mathLockBox').classList.add('hidden');
+          document.getElementById('mathTaskBox').classList.remove('hidden');
+          renderMathTask()
+        },450)
+      }else{
+        el.classList.add('wrong');
+        document.getElementById('mathLockHelper').classList.add('show');
+        document.querySelectorAll('#mathLockBox .opt').forEach(b=>b.disabled=false)
+      }
+    }
+
+    function checkKazakhLock(){
+      const v=document.getElementById('kazakhLockInput').value.trim().toLowerCase();
+      if(v==='арт'){
+        document.getElementById('kazakhLockBox').classList.add('hidden');
+        document.getElementById('kazakhTaskBox').classList.remove('hidden');
+        renderKazakhTask()
+      }else{
+        document.getElementById('kazakhLockHelper').classList.add('show');
+        alert('Дұрыс емес. Көмекшіні қараңыз.')
+      }
+    }
+
+    function nextMath(){
+      mathScore++;
+      totalScore++;
+      updateScores();
+      mathIndex++;
+      setTimeout(renderMathTask,350)
+    }
+
+    function nextKazakh(){
+      kazakhScore++;
+      totalScore++;
+      updateScores();
+      kazakhIndex++;
+      setTimeout(renderKazakhTask,350)
+    }
+
+    function answerMath(ans,el){
+      const t=mathTasks[mathIndex];
+      document.querySelectorAll('#mathContent .opt').forEach(b=>b.disabled=true);
+      if(normalize(ans)===normalize(t.answer)){
+        el.classList.add('correct');
+        nextMath()
+      }else{
+        el.classList.add('wrong');
+        document.getElementById('mathHelper').classList.add('show');
+        setTimeout(()=>document.querySelectorAll('#mathContent .opt').forEach(b=>b.disabled=false),500)
+      }
+    }
+
+    function answerKazakh(ans,el){
+      const t=kazakhTasks[kazakhIndex];
+      document.querySelectorAll('#kazakhContent .opt').forEach(b=>b.disabled=true);
+      if(normalize(ans)===normalize(t.answer)){
+        el.classList.add('correct');
+        nextKazakh()
+      }else{
+        el.classList.add('wrong');
+        document.getElementById('kazakhHelper').classList.add('show');
+        setTimeout(()=>document.querySelectorAll('#kazakhContent .opt').forEach(b=>b.disabled=false),500)
+      }
+    }
+
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){
+        if(document.getElementById('homePage').classList.contains('active')) startPlatform();
+
+        if(document.getElementById('kazakhLockBox') && !document.getElementById('kazakhLockBox').classList.contains('hidden') && document.getElementById('kazakhPage').classList.contains('active')) checkKazakhLock();
+
+        const mi=document.getElementById('mathInput');
+        if(mi && document.getElementById('mathPage').classList.contains('active') && !document.getElementById('mathTaskBox').classList.contains('hidden')){
+          const v=mi.value.trim();
+          if(normalize(v)===normalize(mathTasks[mathIndex].answer)){nextMath()}else{document.getElementById('mathHelper').classList.add('show')}
+        }
+
+        const ki=document.getElementById('kazakhInput');
+        if(ki && document.getElementById('kazakhPage').classList.contains('active') && !document.getElementById('kazakhTaskBox').classList.contains('hidden')){
+          const v=ki.value.trim();
+          if(normalize(v)===normalize(kazakhTasks[kazakhIndex].answer)){nextKazakh()}else{document.getElementById('kazakhHelper').classList.add('show')}
+        }
+      }
+    })
+
+    updateScores();
+  </script>
+</body>
+</html>
